@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرفة المعمل والسكشن | HICMIS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #4CAF50;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #result {
+            margin-top: 20px;
+            display: none; /* مخفي افتراضياً */
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #e8f5e9;
+            border: 1px solid #c8e6c9;
+        }
+
+        .result-item {
+            margin: 10px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        
+        .error {
+            color: red;
+            background-color: #ffebee;
+            border-color: #ffcdd2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>استعلام عن المعمل والسكشن</h2>
+        <div class="input-group">
+            <input type="number" id="studentCode" placeholder="اكتب كود الطالب هنا">
+        </div>
+        <button onclick="checkCode()">بحث</button>
+
+        <div id="result">
+            <div class="result-item" id="labResult"></div>
+            <div class="result-item" id="sectionResult"></div>
+        </div>
+    </div>
+
+    <script>
+        function checkCode() {
+            // الحصول على القيمة المدخلة وتحويلها لرقم
+            const code = parseInt(document.getElementById('studentCode').value);
+            const resultDiv = document.getElementById('result');
+            const labText = document.getElementById('labResult');
+            const secText = document.getElementById('sectionResult');
+
+            let labGroup = 0;
+            let sectionGroup = 0;
+
+            // التحقق من صحة الإدخال
+            if (!code) {
+                alert("يرجى إدخال الكود");
+                return;
+            }
+
+            // منطق تحديد مجموعة المعمل (بناءً على الجدول الأسود)
+            if (code >= 202310801 && code <= 202310889) labGroup = 1;
+            else if (code >= 202310891 && code <= 202310983) labGroup = 2;
+            else if (code >= 202310984 && code <= 202311072) labGroup = 3;
+            else if (code >= 202311075 && code <= 202311171) labGroup = 4;
+            else if (code >= 202311172 && code <= 202311298) labGroup = 5;
+            else if (code >= 202311299 && code <= 202311417) labGroup = 6;
+            else if (code >= 202311418 && code <= 202311562) labGroup = 7;
+            else if (code >= 202311563 && code <= 202430003) labGroup = 8;
+
+            // منطق تحديد مجموعة السكشن (بناءً على الجدول الأحمر)
+            if (code >= 202310801 && code <= 202310983) sectionGroup = 1;
+            else if (code >= 202310984 && code <= 202311171) sectionGroup = 2;
+            else if (code >= 202311172 && code <= 202311417) sectionGroup = 3;
+            else if (code >= 202311418 && code <= 202430003) sectionGroup = 4;
+
+            // عرض النتيجة
+            resultDiv.style.display = "block";
+            
+            if (labGroup > 0 && sectionGroup > 0) {
+                resultDiv.classList.remove('error');
+                labText.innerHTML = `🏢 مجموعة المعمل: ${labGroup}`;
+                secText.innerHTML = `📚 مجموعة السكشن: ${sectionGroup}`;
+            } else {
+                resultDiv.classList.add('error');
+                labText.innerHTML = "الكود غير موجود في النطاق";
+                secText.innerHTML = "تأكد من كتابة الكود بشكل صحيح";
+            }
+        }
+    </script>
+
+</body>
+</html>
